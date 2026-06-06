@@ -2,7 +2,7 @@ class ApiEndpoints {
   ApiEndpoints._();
 
   // Base URL - use 10.0.2.2 for Android emulator to reach host localhost
-  static const String baseUrl = 'http://10.0.2.2:3000/api/v1';
+  static const String baseUrl = 'http://localhost:3000/api/v1';
 
   // Auth
   static const String register = '/auth/register';

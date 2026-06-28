@@ -6,6 +6,12 @@ import '../api/auth_interceptor.dart';
 import '../utils/secure_storage_service.dart';
 import '../utils/biometric_service.dart';
 import '../utils/sync_manager.dart';
+import '../database/app_database.dart';
+import '../database/daos/transactions_dao.dart';
+import '../database/daos/accounts_dao.dart';
+import '../database/daos/categories_dao.dart';
+import '../database/daos/budgets_dao.dart';
+import '../database/daos/goals_dao.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/auth/cubit/auth_cubit.dart';
 import '../../features/dashboard/cubit/dashboard_cubit.dart';
@@ -21,6 +27,15 @@ Future<void> setupDependencies() async {
   const secureStorage = FlutterSecureStorage();
   final storageService = SecureStorageService(storage: secureStorage);
   getIt.registerSingleton<SecureStorageService>(storageService);
+
+  // Database & DAOs
+  final database = AppDatabase();
+  getIt.registerSingleton<AppDatabase>(database);
+  getIt.registerSingleton<TransactionsDao>(database.transactionsDao);
+  getIt.registerSingleton<AccountsDao>(database.accountsDao);
+  getIt.registerSingleton<CategoriesDao>(database.categoriesDao);
+  getIt.registerSingleton<BudgetsDao>(database.budgetsDao);
+  getIt.registerSingleton<GoalsDao>(database.goalsDao);
 
   // Dio
   final dio = createDioClient();

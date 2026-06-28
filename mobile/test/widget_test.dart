@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:fintrack/main.dart';
+import 'package:fintrack/widgets/common/empty_state_widget.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const FinTrackApp());
+  testWidgets('EmptyStateWidget renders title, subtitle, and action button', (WidgetTester tester) async {
+    bool isPressed = false;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: EmptyStateWidget(
+            title: 'No Data Available',
+            subtitle: 'Try adding a new transaction to get started.',
+            actionLabel: 'Add Transaction',
+            onAction: () {
+              isPressed = true;
+            },
+          ),
+        ),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    expect(find.text('No Data Available'), findsOneWidget);
+    expect(find.text('Try adding a new transaction to get started.'), findsOneWidget);
+
+    expect(find.text('Add Transaction'), findsOneWidget);
+    await tester.tap(find.text('Add Transaction'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(isPressed, true);
   });
 }
